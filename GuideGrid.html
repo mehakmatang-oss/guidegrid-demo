@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1437">
+<title>GuideGrid: The right expert, one tap away</title>
+<style>
+:root{--bg:#F3F5FF;--cd:#fff;--tx:#0B1437;--mu:#59628a;--bd:#dfe4f6;--ac:#6C5CE7;--tl:#00B8AD;--am:#F5A623;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1437;--cd:#141f4d;--tx:#eef0ff;--mu:#9ba4d0;--bd:#26336e}}
+:root[data-theme="dark"]{--bg:#0B1437;--cd:#141f4d;--tx:#eef0ff;--mu:#9ba4d0;--bd:#26336e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--tx);display:flex;justify-content:center}
+#app{width:100%;max-width:430px;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.pg{padding:18px 18px 24px;flex:1}
+.hero{flex:1;padding:44px 22px 30px;background:radial-gradient(circle at 80% 0,#6C5CE7 0,#2a2f8f 38%,#0B1437 80%);color:#fff;display:flex;flex-direction:column;gap:14px}
+.hero h1{font-size:38px;letter-spacing:-1px}.hero p{color:#c9cffa;line-height:1.4}
+.role{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);border-radius:22px;padding:18px;display:flex;gap:14px;align-items:center;cursor:pointer;text-align:left;color:#fff;width:100%}
+.role b{font-size:17px;display:block}.role span.s{font-size:13px;color:#c9cffa}.role i{font-size:30px;font-style:normal}
+.role:active{transform:scale(.98)}
+.ghost{background:none;border:0;color:#c9cffa;padding:10px;font-size:14px;cursor:pointer}
+h2{font-size:22px;margin-bottom:4px}.mu{color:var(--mu);font-size:13px}
+.in{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-size:15px;margin:6px 0}
+.btn{width:100%;padding:14px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--ac),#8a7cff);color:#fff;font-size:16px;font-weight:600;cursor:pointer;margin-top:10px}
+.btn.o{background:var(--cd);color:var(--tx);border:1px solid var(--bd)}
+.seg{display:flex;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:4px;margin:12px 0}
+.seg div{flex:1;text-align:center;padding:9px;border-radius:10px;cursor:pointer;font-size:14px}.seg .on{background:var(--ac);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.chips::-webkit-scrollbar{display:none}
+.ch{white-space:nowrap;padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--cd);font-size:13px;cursor:pointer}
+.ch.on{background:var(--tl);border-color:var(--tl);color:#04211f;font-weight:600}
+.sb{display:flex;gap:8px;margin:12px 0}.sb .in{margin:0}
+.mic{width:48px;flex:none;border:0;border-radius:14px;background:var(--ac);color:#fff;font-size:20px;cursor:pointer}
+.mic.on{animation:pl 1s infinite;background:#e5484d}
+@keyframes pl{50%{box-shadow:0 0 0 10px rgba(229,72,77,.25)}}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:14px;margin:10px 0}
+.ex{display:flex;gap:12px;cursor:pointer;align-items:center}
+.av{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.av.l{width:84px;height:84px;font-size:28px;border-radius:26px}
+.ex b{font-size:15px}.ex .mu{margin-top:2px}.pr{margin-left:auto;text-align:right;font-weight:700;font-size:14px;color:var(--tl)}
+.vf{color:var(--tl)}.dot{display:inline-block;width:8px;height:8px;border-radius:9px;background:#2ecc71;margin-right:4px}
+.sm{background:linear-gradient(135deg,#2a2f8f,#6C5CE7);color:#fff;border-radius:22px;padding:16px;margin:6px 0 12px}
+.sm .in{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}.sm .in::placeholder{color:#d5d9ff}
+.nav{position:sticky;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding:8px 0}
+.nav div{flex:1;text-align:center;font-size:12px;color:var(--mu);cursor:pointer}.nav div.on{color:var(--ac);font-weight:700}.nav i{display:block;font-size:20px;font-style:normal}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}.row:last-child{border:0}
+.bar{height:6px;background:var(--bd);border-radius:9px;margin:10px 0 16px}.bar i{display:block;height:100%;background:var(--tl);border-radius:9px}
+.up{display:flex;justify-content:space-between;align-items:center}.up .ch{cursor:pointer}
+.big{font-size:60px;text-align:center;margin:30px 0 10px;animation:pop .5s}@keyframes pop{from{transform:scale(0)}}
+.st{display:flex;gap:8px}.st .card{flex:1;text-align:center;margin:10px 0}.st b{font-size:18px;display:block}
+.bk{background:none;border:0;color:var(--ac);font-size:15px;cursor:pointer;margin-bottom:10px}
+#t{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0B1437;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center}#t.s{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div id="app"></div><div id="t"></div>
+<script>
+const E=[["Dr. Ayesha Khan","Physiotherapy","Health","DPT, Dow University","Karachi",9,4.9,128,1000,"physiotherapy physio back pain sports injury rehab فزیوتھراپی","Back pain, posture and sports injury recovery plans you can follow at home."],
+["Bilal Raza","Entrepreneurship Coach","Business","MBA, IBA Karachi","Karachi",11,4.8,96,1000,"entrepreneurship startup business plan small business کاروبار","Turns ideas into a first-year business plan and helps you find your first customers."],
+["Sana Malik","Chartered Accountant","Finance","ACCA, ICAP","Lahore",8,4.9,141,900,"tax finance accounting budgeting bookkeeping ٹیکس مالیات","Tax filing, bookkeeping and budgeting for freelancers and small shops."],
+["Hamza Siddiqui","Career Counselor","Career","MS Psychology, KU","Karachi",7,4.7,203,600,"career cv resume interview university admission scholarship","CV reviews, interview practice and university or scholarship guidance."],
+["Fatima Noor","Software Engineer","IT","BS CS, NUST","Islamabad",6,4.8,77,800,"programming app web development python software ai coding","Helps you pick a stack, fix bugs and plan your first app or website."],
+["Adv. Usman Tariq","Corporate Lawyer","Legal","LLB, LLM","Lahore",12,4.6,64,1000,"contract property legal company registration law","Contracts, company registration and property paperwork explained simply."],
+["Dr. Hira Javed","Clinical Psychologist","Wellness","MPhil Psychology","Karachi",10,4.9,170,1000,"stress anxiety counseling mental wellness study motivation","A calm space to talk through stress, exam pressure and life decisions."],
+["Imran Ali","Digital Marketer","Business","MBA Marketing","Karachi",9,4.7,88,700,"marketing social media instagram branding sales business","Instagram growth, branding and low-budget ads for new businesses."],
+["Zainab Qureshi","Financial Planner","Finance","CFA Level II","Karachi",8,4.8,59,1000,"investment savings finance planning business finances money","Savings plans, investing basics and managing business money."],
+["Dr. Kamran Shah","Nutritionist","Health","BS Nutrition, AKU","Karachi",7,4.7,112,600,"nutrition diet weight health food fitness","Practical diet plans that fit Pakistani meals and your budget."]
+].map((a,i)=>({i,n:a[0],f:a[1],c:a[2],d:a[3],l:a[4],y:a[5],r:a[6],rv:a[7],p:a[8],t:a[9],b:a[10]}));
+const CATS=["All","Health","Business","Finance","Career","IT","Legal","Wellness"],MODES=["Chat","Voice call","Video","In-person"],SLOTS=["Today 6:00 PM","Today 8:30 PM","Tomorrow 11:00 AM","Tomorrow 4:00 PM"];
+let S={scr:"welcome",role:null,name:"Guest",auth:"up",cat:"All",q:"",ur:0,sel:0,mode:null,slot:null,pay:"JazzCash",bk:[],step:1,ex:{docs:{},modes:{}},mt:null};
+const $=s=>document.querySelector(s);
+const ch=(l,on,f)=>`<span class="ch ${on?"on":""}" onclick="${f}">${l}</span>`;
+const av=(e,c)=>`<div class="av ${c||""}" style="background:linear-gradient(135deg,hsl(${e.i*47+230} 70% 55%),hsl(${e.i*47+280} 70% 42%))">${e.n.replace(/^(Dr\.|Adv\.)\s*/,"").split(" ").map(w=>w[0]).join("")}</div>`;
+function toast(m){const t=$("#t");t.textContent=m;t.className="s";setTimeout(()=>t.className="",2400)}
+function go(s,o){Object.assign(S,o||{},{scr:s});render();scrollTo(0,0)}
+function render(){const y=scrollY;const V={welcome,auth,expreg,pending,dash,home,prof,books,done}[S.scr]();const nv=["home","books"].includes(S.scr)?`<div class="nav"><div class="${S.scr=="home"?"on":""}" onclick="go('home')"><i>🏠</i>Home</div><div class="${S.scr=="books"?"on":""}" onclick="go('books')"><i>📅</i>Bookings (${S.bk.length})</div><div onclick="go('welcome')"><i>🚪</i>Exit</div></div>`:"";$("#app").innerHTML=V+nv;scrollTo(0,y);if(S.scr=="home")list()}
+function welcome(){return `<div class="hero"><svg width="64" height="64" viewBox="0 0 64 64"><g stroke="#00D4C8" stroke-width="3"><path d="M12 12h40M12 32h40M12 52h40M12 12v40M32 12v40M52 12v40" opacity=".35"/><path d="M12 12v40h40V32H32"/></g><g fill="#fff"><circle cx="12" cy="12" r="5"/><circle cx="32" cy="12" r="5"/><circle cx="52" cy="12" r="5"/><circle cx="12" cy="52" r="5"/><circle cx="52" cy="32" r="5" fill="#00D4C8"/></g></svg>
+<div><h1>GuideGrid</h1><p style="font-size:19px;color:#fff;margin-top:6px">The right expert, one tap away.</p><p style="margin-top:6px">Find Experts. Get Advice. Solve Problems.</p></div><div style="flex:1"></div>
+<div class="role" onclick="go('auth',{role:'ind'})"><i>🔍</i><div><b>I need an Expert</b><span class="s">Search, book and talk to verified professionals</span></div></div>
+<div class="role" onclick="go('auth',{role:'exp'})"><i>🎓</i><div><b>I am an Expert</b><span class="s">Join GuideGrid, get verified and earn per session</span></div></div>
+<button class="ghost" onclick="S.name='Guest';go('home',{role:'ind'})">Continue as guest</button></div>`}
+function auth(){const x=S.role=="exp",up=S.auth=="up";return `<div class="pg"><button class="bk" onclick="go('welcome')">‹ Back</button><h2>${x?"Expert account":"Your account"}</h2><p class="mu">${x?"Create your professional profile next.":"Get matched with verified experts."}</p>
+<div class="seg"><div class="${up?"on":""}" onclick="S.auth='up';render()">Sign up</div><div class="${up?"":"on"}" onclick="S.auth='in';render()">Log in</div></div>
+${up?'<input class="in" id="nm" placeholder="Full name">':""}<input class="in" id="em" placeholder="Email or phone number"><input class="in" id="pw" type="password" placeholder="Password">${up?'<input class="in" id="ct" placeholder="City">':""}
+<button class="btn" onclick="doAuth()">${up?"Create account":"Log in"}</button><button class="btn o" onclick="toast('Demo only: Google sign-in is not connected.')">Continue with Google</button></div>`}
+function doAuth(){const em=$("#em").value.trim(),nm=$("#nm")?$("#nm").value.trim():"";if(!em||!$("#pw").value)return toast("Enter your email or phone and a password.");if(S.auth=="up"&&!nm)return toast("Enter your full name.");S.name=nm||"Friend";if(S.role=="ind")return go("home");go(S.ex.sent?(S.ok?"dash":"pending"):"expreg",{step:1})}
+function expreg(){const s=S.step,X=S.ex;let b="";if(s==1)b=`<select class="in" id="fd">${CATS.slice(1).map(c=>`<option ${X.fd==c?"selected":""}>${c}</option>`).join("")}</select><input class="in" id="dg" placeholder="Highest degree (e.g. MBA, DPT)" value="${X.dg||""}"><input class="in" id="ins" placeholder="Institution" value="${X.ins||""}"><input class="in" id="yr" type="number" placeholder="Years of experience" value="${X.yr||""}"><input class="in" id="lic" placeholder="License / registration no. (optional)" value="${X.lic||""}"><input class="in" id="wp" placeholder="Clinic / office / practice location" value="${X.wp||""}">`;
+if(s==2)b=["CNIC (front and back)","Degree certificate","Professional license","Profile photo"].map(d=>`<div class="card up">${d}${ch(X.docs[d]?"✓ Uploaded":"Upload",X.docs[d],`S.ex.docs['${d}']=1;render()`)}</div>`).join("");
+if(s==3)b=`<p class="mu">Consultation modes you offer</p><div class="chips" style="flex-wrap:wrap">${MODES.map(m=>ch(m,X.modes[m],`S.ex.modes['${m}']=!S.ex.modes['${m}'];render()`)).join("")}</div><input class="in" id="pp" type="number" placeholder="Price per session (PKR 500-1000)" value="${X.pp||""}"><p class="mu" style="margin-top:8px">GuideGrid earns only when a session happens.</p>`;
+return `<div class="pg"><button class="bk" onclick="${s>1?"S.step--;render()":"go('auth')"}">‹ Back</button><h2>Expert profile</h2><p class="mu">Step ${s} of 3: ${["Professional details","Verification documents","Services and pricing"][s-1]}</p><div class="bar"><i style="width:${s*33.3}%"></i></div>${b}<button class="btn" onclick="nx()">${s<3?"Continue":"Submit for review"}</button></div>`}
+function nx(){const X=S.ex,g=i=>$("#"+i)?$("#"+i).value.trim():"";if(S.step==1){if(!g("dg")||!g("wp"))return toast("Add your degree and practice location.");Object.assign(X,{fd:g("fd"),dg:g("dg"),ins:g("ins"),yr:g("yr"),lic:g("lic"),wp:g("wp")})}
+if(S.step==2&&Object.keys(X.docs).length<3)return toast("Upload at least CNIC, degree and license or photo.");
+if(S.step==3){X.pp=g("pp");if(!Object.values(X.modes).some(v=>v))return toast("Pick at least one consultation mode.");X.sent=1;return go("pending")}S.step++;render();scrollTo(0,0)}
+function pending(){return `<div class="pg"><div class="big">⏳</div><h2 style="text-align:center">Profile under review</h2><p class="mu" style="text-align:center;margin:6px 0 18px">We check your degree, license and ID before you appear to clients.</p><div class="card"><div class="row"><span>Account</span><span>✓ Created</span></div><div class="row"><span>Documents</span><span>✓ Received</span></div><div class="row"><span>Verification</span><span>In progress</span></div></div><button class="btn" onclick="S.ok=1;go('dash')">Demo: approve my profile</button><button class="btn o" onclick="go('welcome')">Log out</button></div>`}
+function dash(){const q=[["Ali R.","Video","Today 6:00 PM"],["Maryam S.","Chat","Today 8:30 PM"]];return `<div class="pg"><div class="up"><div><h2>Hi, ${S.name}</h2><p class="mu"><span class="vf">✔ Verified expert</span> · ${S.ex.fd||"Expert"}</p></div></div>
+<div class="st"><div class="card"><b>3</b><span class="mu">Today</span></div><div class="card"><b>PKR 24.5k</b><span class="mu">This month</span></div><div class="card"><b>4.9★</b><span class="mu">Rating</span></div></div>
+<p class="mu">Profile completeness</p><div class="bar"><i style="width:92%"></i></div><h2 style="font-size:17px">New requests</h2>${q.map(r=>`<div class="card"><b>${r[0]}</b><p class="mu">${r[1]} · ${r[2]}</p><div class="st"><button class="btn" onclick="toast('Accepted. ${r[0]} has been notified.')">Accept</button><button class="btn o" onclick="toast('Declined.')">Decline</button></div></div>`).join("")}<button class="btn o" onclick="go('welcome')">Log out</button></div>`}
+function ecard(e){return `<div class="card ex" onclick="go('prof',{sel:${e.i},mode:null,slot:null})">${av(e)}<div><b>${e.n} <span class="vf">✔</span></b><p class="mu">${e.f}</p><p class="mu"><span class="dot"></span>${e.l} · ★ ${e.r} (${e.rv})</p></div><div class="pr">PKR ${e.p}</div></div>`}
+function home(){return `<div class="pg"><div class="up"><div><p class="mu">Hello, ${S.name}</p><h2>Find your expert</h2></div><div class="av" style="width:42px;height:42px;border-radius:14px;background:var(--ac)">${S.name[0]}</div></div>
+<div class="sb"><input class="in" id="q" placeholder="Search physiotherapy, tax, startup…" value="${S.q}" oninput="S.q=this.value;list()"><button class="mic" id="mic" onclick="mic()">🎤</button></div>
+<p class="mu">Voice language: ${ch(S.ur?"اردو":"English",1,"S.ur=!S.ur;render()")}</p>
+<div class="sm" style="margin-top:12px"><b>✨ Smart Match</b><p style="font-size:13px;margin:4px 0 8px;color:#d5d9ff">Describe your problem in your own words.</p><input class="in" id="sm" placeholder="e.g. I want to start a small business and manage my finances"><button class="btn" style="background:#00B8AD;color:#04211f;margin-top:4px" onclick="smart()">Find my expert</button><div id="mt"></div></div>
+<div class="chips">${CATS.map(c=>ch(c,S.cat==c,`S.cat='${c}';render()`)).join("")}</div><div id="ls"></div></div>`}
+function list(){const q=S.q.toLowerCase(),r=E.filter(e=>(S.cat=="All"||e.c==S.cat)&&(!q||(e.n+e.f+e.t+e.c).toLowerCase().includes(q)));$("#ls").innerHTML=r.length?r.map(ecard).join(""):`<div class="card"><b>No experts found</b><p class="mu">Try another word or pick All.</p></div>`;$("#mt").innerHTML=S.mt?S.mt.map(m=>`<div class="card ex" style="color:var(--tx)" onclick="go('prof',{sel:${m[0]},mode:null,slot:null})">${av(E[m[0]])}<div><b>${E[m[0]].n}</b><p class="mu">Matches: ${m[1].join(", ")}</p></div></div>`).join(""):""}
+function smart(){const w=$("#sm").value.toLowerCase().split(/\W+/).filter(x=>x.length>3);if(!w.length)return toast("Describe your problem first.");const r=E.map(e=>{const h=(e.t+" "+e.f).toLowerCase(),m=w.filter(x=>h.includes(x)||(x.length>5&&h.includes(x.slice(0,5))));return[e.i,m,e.r]}).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length||b[2]-a[2]).slice(0,3);S.mt=r.length?r:null;if(!r.length)toast("No close match. Try different words.");list()}
+function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast("Voice search needs Chrome on Android or desktop.");const r=new R();r.lang=S.ur?"ur-PK":"en-US";$("#mic").classList.add("on");r.onresult=e=>{S.q=e.results[0][0].transcript;$("#q").value=S.q;list()};r.onend=()=>$("#mic")&&$("#mic").classList.remove("on");r.onerror=()=>toast("Could not hear you. Check microphone permission.");r.start()}
+function prof(){const e=E[S.sel];return `<div class="pg"><button class="bk" onclick="go('home')">‹ Back</button><div class="ex" style="cursor:default">${av(e,"l")}<div><h2>${e.n}</h2><p class="vf">✔ Verified expert</p><p class="mu">★ ${e.r} · ${e.rv} reviews</p></div></div><p style="margin:14px 0;line-height:1.5">${e.b}</p>
+<div class="card"><div class="row"><span>Specialty</span><span>${e.f}</span></div><div class="row"><span>Qualification</span><span>${e.d}</span></div><div class="row"><span>Experience</span><span>${e.y} years</span></div><div class="row"><span>Practice</span><span>${e.l}</span></div><div class="row"><span>Session</span><b>PKR ${e.p}</b></div></div>
+<p class="mu">Choose how to meet</p><div class="chips" style="flex-wrap:wrap">${MODES.map(m=>ch(m,S.mode==m,`S.mode='${m}';render()`)).join("")}</div>
+<p class="mu">Pick a time</p><div class="chips" style="flex-wrap:wrap">${SLOTS.map(m=>ch(m,S.slot==m,`S.slot='${m}';render()`)).join("")}</div>
+<p class="mu">Pay with (demo)</p><div class="chips">${["JazzCash","Easypaisa","Card"].map(m=>ch(m,S.pay==m,`S.pay='${m}';render()`)).join("")}</div>
+<button class="btn" onclick="book()">Book for PKR ${e.p}</button><p class="mu" style="margin-top:8px">Advice is informational and does not replace emergency, legal or medical services.</p></div>`}
+function book(){if(!S.mode||!S.slot)return toast("Choose a mode and a time first.");S.bk.push({i:S.sel,m:S.mode,s:S.slot,p:S.pay});go("done")}
+function done(){const b=S.bk[S.bk.length-1],e=E[b.i];return `<div class="pg"><div class="big">✅</div><h2 style="text-align:center">Booking confirmed</h2><p class="mu" style="text-align:center;margin:6px 0 16px">${e.n} will meet you for a ${b.m.toLowerCase()} session.</p><div class="card"><div class="row"><span>When</span><span>${b.s}</span></div><div class="row"><span>Paid with</span><span>${b.p}</span></div><div class="row"><span>Includes</span><span>Follow-up Q&amp;A window</span></div></div><button class="btn" onclick="go('books')">View my bookings</button><button class="btn o" onclick="go('home')">Back to experts</button></div>`}
+function books(){return `<div class="pg"><h2>My bookings</h2>${S.bk.length?S.bk.map(b=>{const e=E[b.i];return `<div class="card ex" style="cursor:default">${av(e)}<div><b>${e.n}</b><p class="mu">${b.m} · ${b.s}</p><p class="vf" style="font-size:13px">Confirmed</p></div><div class="pr">PKR ${e.p}</div></div>`}).join(""):`<div class="card"><b>No bookings yet</b><p class="mu">Find an expert on Home and book your first session.</p></div>`}</div>`}
+render();
+</script></body></html>
